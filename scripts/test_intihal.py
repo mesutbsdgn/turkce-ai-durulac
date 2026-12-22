@@ -122,7 +122,7 @@ class AnlamsalTesti(unittest.TestCase):
 
     def test_normalle_ve_sumprod(self):
         v = it.normalle([3.0, 4.0])
-        self.assertAlmostEqual(math.sumprod(v, v), 1.0, places=5)
+        self.assertAlmostEqual(math.fsum(x * x for x in v), 1.0, places=5)
         self.assertIsInstance(v, array)
 
 

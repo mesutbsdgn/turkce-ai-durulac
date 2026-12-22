@@ -349,7 +349,7 @@ Bütün deney kayıtları [`docs/deneyler.md`](docs/deneyler.md) dosyasında. Ö
 | v2.0.0 | 22 Kas 2026 | Yapı sadeleşti: 4 iş (Temizle, Tespit, Özet, İstem iyileştir) × metin türü (Finans ve Tez derin türler) + ek (+seo). `+ogretim` ayrı beceriye taşındı |
 | v2.0.1 | 22 Kas 2026 | Kardeş beceri Sınaç adıyla yayımlandı; göndermeler ve bağlantı güncellendi |
 | v2.0.2 | 22 Kas 2026 | Kardeş beceri bölümü Sınaç v2.0.0'a göre güncellendi (üç durumlu karar, doz hesabı, lab dönüşümü) |
-| v2.1.0 | 22 Ara 2026 | Dosyasız sohbet, sekiz komut, UTF-8 TXT, beceri ve Claude Code paketleri, MCP, kurulum doktoru. Özel ad, JSON, Unicode, edebî tür ve kod bloğu düzeltmeleri |
+| v2.1.0 | 22 Ara 2026 | Dosyasız sohbet, sekiz komut, UTF-8 TXT, beceri ve Claude Code paketleri, MCP, kurulum doktoru. Özel ad, JSON, Unicode, edebî tür, kod bloğu ve Python 3.9–3.11 benzerlik hesabı düzeltmeleri |
 
 Not: v1.5 ve v1.6 commit iletilerinde yanlışlıkla "1.1.0" ve "1.2.0" yazıyor; doğru numaralar bu tablodakilerdir.
 

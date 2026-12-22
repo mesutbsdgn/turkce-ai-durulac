@@ -164,8 +164,17 @@ def ollama_gomme(metinler, model="bge-m3", url="http://127.0.0.1:11434/api/embed
     return [normalle(v) for v in vektorler]
 
 
+try:
+    from math import sumprod as _ic_carpim
+except ImportError:  # Python 3.9–3.11
+    def _ic_carpim(a, b):
+        if len(a) != len(b):
+            raise ValueError("Vektör boyutları farklı.")
+        return math.fsum(x * y for x, y in zip(a, b))
+
+
 def normalle(v):
-    b = math.sqrt(math.sumprod(v, v)) or 1.0
+    b = math.sqrt(_ic_carpim(v, v)) or 1.0
     return array("f", (x / b for x in v))
 
 
@@ -201,7 +210,7 @@ def anlamsal(paragraflar, belgeler, ayar, gomme=ollama_gomme, dislanan_satirlar=
     for (no, bolum, _, atifli), v in zip(tparca, tv):
         enk, enskor = None, -1.0
         for (kimlik, konum, _), kvv in zip(kparca, kv):
-            s = math.sumprod(v, kvv)
+            s = _ic_carpim(v, kvv)
             if s > enskor:
                 enk, enskor = (kimlik, konum), s
         if enskor >= ayar["anlamsal_esik"] and no not in dislanan_satirlar:
