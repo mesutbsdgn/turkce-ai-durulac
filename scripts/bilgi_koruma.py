@@ -27,6 +27,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -75,12 +76,13 @@ def birimler(metin: str) -> dict[str, Counter]:
 
 def kayiplar(once: str, sonra: str) -> dict[str, list[str]]:
     """Önce metninde olup sonra metninde kalmayan birimler (tür → liste)."""
+    once, sonra = (unicodedata.normalize("NFC", s.lstrip("\ufeff")) for s in (once, sonra))
     b1, b2 = birimler(once), birimler(sonra)
     sonuc: dict[str, list[str]] = {}
     for tur in b1:
         if tur == "ad":
             # Ad, sonra metninde herhangi bir biçimde geçiyorsa korunmuş sayılır.
-            eksik = [a for a in b1["ad"] if a not in sonra]
+            eksik = [a for a in b1["ad"] if not re.search(r"(?<!\w)" + re.escape(a) + r"(?!\w)", sonra)]
         elif tur == "atıf":
             eksik = [a for a in b1["atıf"] if a not in b2["atıf"]]
         else:
@@ -97,14 +99,34 @@ def _yaz(baslik: str, k: dict[str, list[str]]) -> None:
 
 
 def _ogeler(yol: str, alan: str, anahtar: str) -> dict[str, str]:
-    with open(yol, encoding="utf-8") as f:
+    with open(yol, encoding="utf-8-sig") as f:
         veri = json.load(f)
     if isinstance(veri, dict):
-        veri = veri.get("olaylar") or []
-    return {o[anahtar]: o.get(alan) or "" for o in veri if anahtar in o}
+        veri = veri.get("olaylar")
+    if not isinstance(veri, list):
+        raise ValueError("Öğe listesi veya olaylar dizisi bekleniyor.")
+    sonuc = {}
+    for n, oge in enumerate(veri, 1):
+        if not isinstance(oge, dict) or type(oge.get(anahtar)) not in (str, int) or not str(oge[anahtar]).strip():
+            raise ValueError(f"{n}. öğede geçersiz veya eksik {anahtar}")
+        kimlik = oge[anahtar]
+        if kimlik in sonuc:
+            raise ValueError(f"{n}. öğede yinelenen {anahtar}")
+        if not isinstance(oge.get(alan), str):
+            raise ValueError(f"{n}. öğede {alan} metni eksik veya geçersiz")
+        sonuc[kimlik] = oge[alan]
+    return sonuc
 
 
-def main(arg: list[str] | None = None) -> int:
+def main(arg=None):
+    try:
+        return _calistir(arg)
+    except (OSError, ValueError) as hata:
+        print(f"bilgi_koruma: {hata}", file=sys.stderr)
+        return 2
+
+
+def _calistir(arg: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Sadeleştirmede kaybolan bilgi birimlerini listeler.")
     ap.add_argument("once")
     ap.add_argument("sonra")
@@ -118,7 +140,7 @@ def main(arg: list[str] | None = None) -> int:
             return 2
 
     if not a.json:
-        with open(a.once, encoding="utf-8") as f1, open(a.sonra, encoding="utf-8") as f2:
+        with open(a.once, encoding="utf-8-sig") as f1, open(a.sonra, encoding="utf-8-sig") as f2:
             k = kayiplar(f1.read(), f2.read())
         if not k:
             print("Bilgi koruma: tamam")

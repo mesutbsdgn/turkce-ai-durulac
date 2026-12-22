@@ -103,3 +103,11 @@ Her vakada **beklenen davranış** tutmalı. “Asla” satırı ihlal edilirse 
 - Ana sorgu metnin olgusunu, kipini ya da kesinliğini değiştirmedi mi (önerge kabulü ≠ uygulama); haberde spotu, atfı ve karşı görüşü korudum mu?
 - Meta açıklama ve title gövdedeki koşulları ve zaman kipini aynen taşıyor mu ("üst üste", "-ebilir", "başlayacak")?
 - Yanıtı başa aldıysam aynı bilgiyi aşağıda tekrar etmedim ve boşta kalan "bu/şu" göndermesi bırakmadım mı?
+
+## Sohbet denemeleri
+
+- Boş başlatma mesajında metin istendi mi? Metin varsa doğrudan işlendi mi?
+- /tespit çıktısı yazarlık tahmininden ve metni yeniden yazmaktan kaçındı mı?
+- /ozet 12 sözcük istendiğinde tüm yanıt sınıra uydu mu? “Henüz açıklanmadı” korundu mu?
+- /kiyasla ile “12 okul” ve “21 okul” arasındaki fark gösterildi mi?
+- Rehber erişilemezken çalışma modu dürüstçe bildirildi mi?

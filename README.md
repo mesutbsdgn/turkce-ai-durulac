@@ -6,13 +6,36 @@
 
 ### Yapay ve bürokratik Türkçeyi duru bir dile çevirir; ne anlamını bozar ne bir şey uydurur.
 
-![Lisans](https://img.shields.io/badge/lisans-kullanım%20hakkı-lightgrey) ![Biçim](https://img.shields.io/badge/bi%C3%A7im-Claude%20skill-8A63D2) ![Model](https://img.shields.io/badge/model-ba%C4%9F%C4%B1ms%C4%B1z-brightgreen) ![Dil](https://img.shields.io/badge/dil-T%C3%BCrk%C3%A7e-e30a17) ![TDK](https://img.shields.io/badge/kurallar-TDK-informational)
+![Lisans](https://img.shields.io/badge/lisans-kullanım%20hakkı-lightgrey) ![Biçim](https://img.shields.io/badge/bi%C3%A7im-Agent%20Skills-8A63D2) ![Model](https://img.shields.io/badge/model-ba%C4%9F%C4%B1ms%C4%B1z-brightgreen) ![Dil](https://img.shields.io/badge/dil-T%C3%BCrk%C3%A7e-e30a17) ![TDK](https://img.shields.io/badge/kurallar-TDK-informational)
 
 </div>
 
 Durulaç bir metni alır, içindeki yapay ve bürokratik kalıpları ayıklar, geriye yazarın kendi sesini bırakır. Cümleleri cilalayıp birbirine benzetmez; sayı, tarih ya da iddia uydurmaz. İstersen tek kelimeye dokunmadan sadece bakar: "Bu metin yapay mı?" diye sorarsan, bulduğu kalıpları tek tek, alıntısıyla gösterir.
 
-Kuralları düz Markdown olduğu için tek bir modele bağlı değil. Claude Code, Claude Desktop ve web'de hazır beceri (skill) olarak çalışır; ChatGPT, OpenCode, OpenClaw ve Ollama gibi model ve araçlarda ise sistem yönergesi (system prompt) olarak kullanılır. Nitekim aşağıdaki testler DeepSeek, Qwen, GPT ve Claude ile yapıldı; hepsinde çalışıyor.
+## ChatGPT ve Claude’da tek mesajla başla
+
+Aşağıdaki mesajı kopyala ve yeni sohbete yapıştır. Metnini aynı mesaja ekleyebilirsin. Dosya yüklemen veya kod çalıştırman gerekmez.
+
+```text
+Durulaç’ı bu sohbette başlat. https://raw.githubusercontent.com/mesutbsdgn/turkce-ai-durulac/main/DURULAC-CHATGPT.md bağlantısındaki rehberi sonuna kadar oku ve uygula. Tanıtım yapma. Metin verdiysem doğrudan işle, yoksa çalışma modunu belirtip metnimi iste. Rehberi okuyamazsan bunu söyle ve kısa yönergeyle devam et. Metnimi sadeleştirirken sesimi ve anlamı koru. Adları, sayıları, olumsuzlukları, belirsizlikleri ve alıntıları koru. Bilgi ekleme, yazarlık tahmini yapma. Dosya yüklememi şart koşma.
+```
+
+Bağlantıyı okuyabilen asistan rehberi bu sohbet boyunca kullanır. Erişim yoksa kısa yönergeyle devam eder. Tam rehber için [Markdown metnini](DURULAC-CHATGPT.md) kopyalayıp yapıştırabilirsin. Yeni sohbette mesajı yeniden gönder. Özel bilgileri paylaşmadan önce çıkar.
+
+| İhtiyacın | Kullanacağın dosya |
+|---|---|
+| Telefonda paylaşmak | [Başlatma mesajı](https://github.com/mesutbsdgn/turkce-ai-durulac/releases/download/v2.1.0/BASLAT.txt) · [Tam TXT rehberi](https://github.com/mesutbsdgn/turkce-ai-durulac/releases/download/v2.1.0/DURULAC-CHATGPT.txt) |
+| Codex, OpenCode veya Agent Skills | [Beceri ZIP’i](https://github.com/mesutbsdgn/turkce-ai-durulac/releases/download/v2.1.0/DURULAC-CHATGPT.zip) · [Kurulum](docs/kurulum.md) |
+| Claude Code | [Eklenti ZIP’i](https://github.com/mesutbsdgn/turkce-ai-durulac/releases/download/v2.1.0/DURULAC-CLAUDE-CODE.zip) · [Kullanım](docs/claude-plugin.md) |
+| Diğer sohbetler ve MCP | [Uyumluluk ve örnek ayarlar](docs/uyumluluk.md) |
+
+**İlk deneme** — `/temizle Bu bağlamda, 12 okulda yapılan denetimlerin sonuçlarının henüz açıklanmadığını belirtmek isteriz.`
+
+**Düzenlenmiş metin** — 12 okulda yapılan denetimlerin sonuçları henüz açıklanmadı.
+
+**Ne değiştirdim** — Giriş ve bildirim kalıplarını çıkardım. Okul sayısını ve sonucun henüz açıklanmadığı bilgisini korudum. Metin belirgin biçimde kısaldı.
+
+`/baslat` · `/temizle` · `/tespit` · `/ozet` · `/istem` · `/kiyasla` · `/rapor` · `/yardim` ifadelerini doğal dille de yazabilirsin. Bunlar sohbet kısayollarıdır.
 
 ## İçindekiler
 
@@ -105,20 +128,20 @@ Banka, sigorta, yatırım ve şirket finansı metinlerinde hata iki yönlü olab
 
 Tutar, tarih, oran ve "ödemezseniz" koşulu aynen kaldı; uzun cümle ikiye bölündü.
 
-Bu türler için üç yardımcı dosya var:
+Bu türler için dört yardımcı dosya var:
 
 - [`references/finans-terimleri.md`](references/finans-terimleri.md): 67 terim. Her birinin sade karşılığı ve aynen kalıp kalmayacağı yazılı ("yıllık maliyet oranı" aynen kalır, "ekstre" "hesap özeti" olur, "cash flow" "nakit akışı" olur).
 - [`references/finans-mevzuat.md`](references/finans-mevzuat.md): Davranışın dayanağı (TCMB'nin sade dil hükmü, SPK'nın getiri garantisi yasağı, KAP'ın Türkçe kuralı) ve kaynak bağlantıları. Hukuk görüşü değildir.
 - [`scripts/okunabilirlik.py`](scripts/okunabilirlik.py): Önceki ve sonraki metin için Ateşman ve Bezirci–Yılmaz okunabilirlik puanı verir. Ayrıca sayıları denetler: "1.250,00 TL" metinde "1.250 TL" ya da "1,5 milyon TL" "1,5 TL" olursa uyarır. Yalnız Python'un standart kütüphanesini kullanır.
 
-- [`scripts/tarama.py`](scripts/tarama.py): Dosya hâlindeki düzyazıda kalıpları satır satır listeler; kod blokları, URL'ler ve tablo ayraçları taranmaz. `--onceki` ile eski sürümle kalıp başına önce → sonra sayısını karşılaştırır. Karar vermez, kontrol listesi üretir; resmî, akademik ve hukuk türünde (`--tur`) devre dışıdır. Okuyarak düzenlemenin kaçırdığı kalıpları yakalamak için eklendi ([Deney 8](docs/deneyler.md)).
+- [`scripts/tarama.py`](scripts/tarama.py): Dosya hâlindeki düzyazıda kalıpları satır satır listeler; kod blokları, URL'ler ve tablo ayraçları taranmaz. `--onceki` ile eski sürümle kalıp başına önce → sonra sayısını karşılaştırır. Karar vermez, kontrol listesi üretir; resmî, akademik, edebî ve hukuki metinlerde (`--tur`) devre dışıdır. Okuyarak düzenlemenin kaçırdığı kalıpları yakalamak için eklendi ([Deney 8](docs/deneyler.md)).
 
 ```bash
-python3 scripts/okunabilirlik.py once.txt sonra.txt
-python3 scripts/tarama.py README.tr.md --onceki README.tr.eski.md
+python3 scripts/okunabilirlik.py ornekler/once.txt ornekler/sonra.txt
+python3 scripts/tarama.py ornekler/sonra.txt --onceki ornekler/once.txt
 ```
 
-Testler: `scripts/` içindeki her `test_*.py` dosyası tek başına çalışır (`python3 -B scripts/test_tarama.py` gibi); ek kenar durum testleri için `python3 -m pytest scripts/tests`. Toplam 375 test vardır (284 unittest + 91 pytest) ve hepsi geçer.
+Testler: `scripts/` içindeki her `test_*.py` dosyası tek başına çalışır (`python3 -B scripts/test_tarama.py` gibi); ek kenar durum testleri için `python3 -m pytest scripts/tests`. Toplam 390 test bulunur (299 unittest + 91 pytest). MCP testi isteğe bağlı SDK ile çalışır.
 
 ## Akademik tez modu
 
@@ -231,6 +254,8 @@ yabancı dildeki örnek cümleye dokunmaz.
 
 ## Bilgi koruma denetimi
 
+JSON karşılaştırmasında her kayda benzersiz bir metin veya tam sayı kimliği ve karşılaştırılacak metin alanı ver. Varsayılanlar `id` ve `ozet`. Eksik alan, yinelenen kimlik veya bozuk veri çıkış kodu 2 üretir. Kayıp varsa kod 1, kontrol edilen birimlerde kayıp bulunmazsa 0 döner.
+
 `scripts/bilgi_koruma.py` yalnız finansta değil her Temizle işinde çalışır. Önce ve sonra metnini karşılaştırır, kaybolan sayıyı, alıntıyı, özel adı ve atfı listeler. Uzunluk sınırı geldiğinde (“en çok 30 sözcük”) karşı açıklamanın, kaynak atfının, toplam sayının ve hedef bilgisinin düşmesini önlemek için eklendi: 23 Ekim 2026'da 42 maddelik bir bültende kısaltma 17 maddede bu bilgileri düşürmüştü ve betik hepsini yakaladı.
 
 ```bash
@@ -259,21 +284,9 @@ Yapmaz:
 
 ## Kurulum
 
-Beceri klasörüne klonlamak yeterli:
+[macOS, Windows, Linux ve Codex için adımlar](docs/kurulum.md) · [Sohbet, Claude Code ve MCP](docs/uyumluluk.md)
 
-```bash
-git clone https://github.com/mesutbsdgn/turkce-ai-durulac.git ~/.claude/skills/turkce-ai-durulac
-```
-
-Ders notu denetimi de istiyorsan kardeş beceri Sınaç'ı yanına kur:
-
-```bash
-git clone https://github.com/mesutbsdgn/sinac.git ~/.claude/skills/sinac
-```
-
-Beceri dizinin farklıysa (örneğin `~/.agents/skills/`) oraya klonla. Claude bir sonraki oturumda beceriyi kendiliğinden tanır.
-
-**Başka bir modelde ya da araçta (ChatGPT, OpenCode, OpenClaw, Ollama…):** kurulum gerekmez. `SKILL.md` dosyasının içeriğini sistem yönergesi (system prompt / özel talimat) olarak yapıştır. SKILL.md 1.5'ten beri kısadır; ayrıntı `references/` altındadır: tam kalıp kataloğu için `references/kaliplar.md`, finans metni için `references/finans.md` ve `references/finans-terimleri.md`, istem iyileştirme için `references/istem-iyilestirme.md`, tez için `references/tez-modu.md`, SEO için `references/seo.md` dosyasını da ekle; ince ayar istiyorsan `references/degistirme-sozlugu.md` sözlüğünü ekle. Okunabilirlik betiği Python 3 ister; betiği çalıştıramayan ortamda puan istenmez. Model bunları okuyup aynı kurallarla çalışır. Zayıf modeller kuralları daha eksik uygular; kurumsal/resmî metinde güçlü bir model tercih et.
+Git kopyasında `python3 -B scripts/kurulum_doktoru.py` ile temel işlevleri sınayabilirsin. Sohbet rehberiyle çalışan asistanın betiklere erişimi olmayabilir.
 
 ## Kullanım
 
@@ -334,8 +347,9 @@ Bütün deney kayıtları [`docs/deneyler.md`](docs/deneyler.md) dosyasında. Ö
 | v1.8.0 | 22 Kas 2026 | `+ogretim` alanı tanıyor: dil, tıp, diş, matematik, fen, tarih, coğrafya, sosyal, genel profilleri ve görsel/sözel biçim; `ogretim-alanlari.json`, alan kanıt özeti |
 | v1.9.0 | 22 Kas 2026 | `+ogretim` 32 alana çıktı (sağlıkta 8 alan ve ortak sağlık grubu, fen, mühendislik, bilgisayar, hukuk, iktisat, beşerî bilimler); TC kimlik ve hasta kimliği denetimi; README'de 8 kip tablosu |
 | v2.0.0 | 22 Kas 2026 | Yapı sadeleşti: 4 iş (Temizle, Tespit, Özet, İstem iyileştir) × metin türü (Finans ve Tez derin türler) + ek (+seo). `+ogretim` ayrı beceriye taşındı |
-| v2.0.2 | 22 Kas 2026 | Kardeş beceri bölümü Sınaç v2.0.0'a göre güncellendi (üç durumlu karar, doz hesabı, lab dönüşümü) |
 | v2.0.1 | 22 Kas 2026 | Kardeş beceri Sınaç adıyla yayımlandı; göndermeler ve bağlantı güncellendi |
+| v2.0.2 | 22 Kas 2026 | Kardeş beceri bölümü Sınaç v2.0.0'a göre güncellendi (üç durumlu karar, doz hesabı, lab dönüşümü) |
+| v2.1.0 | 22 Ara 2026 | Dosyasız sohbet, sekiz komut, UTF-8 TXT, beceri ve Claude Code paketleri, MCP, kurulum doktoru. Özel ad, JSON, Unicode, edebî tür ve kod bloğu düzeltmeleri |
 
 Not: v1.5 ve v1.6 commit iletilerinde yanlışlıkla "1.1.0" ve "1.2.0" yazıyor; doğru numaralar bu tablodakilerdir.
 

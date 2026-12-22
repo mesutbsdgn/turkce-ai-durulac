@@ -1,0 +1,45 @@
+name: Durulaç
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install pytest "mcp>=1.30,<2"
+      - run: |
+          for t in scripts/test_*.py; do python -B "$t" || exit 1; done
+          cd scripts
+          python -I -m pytest -q tests
+  kurulum:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -B -S scripts/kurulum_doktoru.py
+      - run: python -B -S scripts/paketle.py --cikti dist
+      - run: python -m zipfile -e dist/DURULAC-CHATGPT.zip deneme
+      - run: python -B -S deneme/turkce-ai-durulac/scripts/kurulum_doktoru.py
+      - uses: actions/upload-artifact@v6
+        if: matrix.os == 'ubuntu-latest'
+        with:
+          name: durulac
+          path: dist/

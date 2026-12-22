@@ -1,6 +1,6 @@
 # Durulaç — bu depoda çalışan ajanlar için kurallar
 
-Durulaç bir Claude becerisidir (skill): Türkçe metni anlamını bozmadan ve bilgi uydurmadan sadeleştirir. Kullanıcıya
+Durulaç taşınabilir bir ajan becerisidir (skill): Türkçe metni anlamını bozmadan ve bilgi uydurmadan sadeleştirir. Kullanıcıya
 dönük açıklama `README.md`'de, ajanın uyduğu kurallar `SKILL.md`'dedir. Bu dosya depoyu **geliştiren** ajan içindir.
 
 ## Yapı: iş × tür + ek (değiştirirken üçünü birlikte güncelle: `SKILL.md` "Üç seçim", `README.md` "Nasıl çalışır", `eval.md`)

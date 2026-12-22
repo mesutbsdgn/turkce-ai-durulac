@@ -14,7 +14,7 @@ Kullanım:
   python3 tarama.py - < metin.md                      # standart girdi
 Seçenekler:
   --onceki DOSYA       karşılaştırma için eski sürüm
-  --tur TÜR            tez → akademik tez/eş dizim modu; resmi | akademik | hukuk → tarama devre dışı
+  --tur TÜR            tez → akademik tez/eş dizim modu; resmi | akademik | hukuk | edebî → tarama devre dışı
   --ingilizce-terim    sözlükteki "İngilizce terim" bölümünü de tara (varsayılan: kapalı, teknik metin)
   --ozet               yalnız özet
 Yok sayılanlar: ``` kod çitleri, `satır içi kod`, URL'ler, markdown bağlantı hedefleri, HTML etiketleri,
@@ -30,7 +30,7 @@ sys.dont_write_bytecode = True
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOZLUK = os.path.join(HERE, os.pardir, "references", "degistirme-sozlugu.md")
-KORUMALI = {"resmi", "resmî", "akademik", "hukuk"}
+KORUMALI = {"resmi", "resmî", "akademik", "hukuk", "edebi", "edebî"}
 # Tez modunda edilgen çatı ve akademik resmiyet meşrudur; bu kalıplar susturulur:
 TEZ_MUAF_NO = {3, 15, 31, 44, 54}
 TEZ_SOZLUK_ACIK = ("Yardımcı fiil", "Arkaik", "Plaza", "Eş dizim", "Reklam sıfatı", "Akademik eş dizim")
@@ -106,13 +106,19 @@ def kucult(s):
 
 def temizle(metin):
     """Kod, satır içi kod, URL, bağlantı hedefi, HTML etiketi ve tablo ayraç satırlarını boşlukla örter (sütun/satır korunur)."""
-    satirlar, kodda = [], False
-    for ham in metin.split("\n"):
-        if re.match(r"^\s*(```|~~~)", ham):
-            kodda = not kodda
+    satirlar, cit = [], ""
+    for ham in metin.lstrip("\ufeff").split("\n"):
+        if cit:
+            if re.fullmatch(r"\s*" + cit[0] + "{" + str(len(cit)) + r",}\s*", ham):
+                cit = ""
             satirlar.append("")
             continue
-        if kodda or re.match(r"^\s*\|?[\s:\-|]+\|?\s*$", ham) and "|" in ham:
+        acilis = re.match(r"^\s*(`{3,}|~{3,})", ham)
+        if acilis:
+            cit = acilis[1]
+            satirlar.append("")
+            continue
+        if re.match(r"^\s*\|?[\s:\-|]+\|?\s*$", ham) and "|" in ham:
             satirlar.append("")
             continue
         s = re.sub(r"`[^`]*`", lambda m: " " * len(m.group(0)), ham)
@@ -262,7 +268,7 @@ def tara(metin, kurallar, tur=None):
             for m in rx.finditer(s):
                 bulgu.append((n, m.start() + 1, no, ad, m.group(0).strip(), oneri))
     esik = 42 if tur == "tez" else 35
-    bulgu += uzun_cumleler(satirlar, esik=esik) + sahis_karisimi(satirlar) + ayni_baglac(metin)
+    bulgu += uzun_cumleler(satirlar, esik=esik) + sahis_karisimi(satirlar) + ayni_baglac("\n".join(satirlar))
     if tur == "tez":
         bulgu += kaynaksiz_otorite(satirlar) + tamlama_zinciri(satirlar) + tez_sahis_uyumu(satirlar)
         try:
